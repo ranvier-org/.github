@@ -32,8 +32,8 @@ Defined in [`taxonomy.cjs`](taxonomy.cjs), which is the single source of truth.
 1. **API key.** In the Claude Console org linked to your plan's credits, create a workspace called `triage` with a small monthly spend limit (e.g. $5) and an API key inside it. Add it as an **organization** secret `ANTHROPIC_API_KEY` in ranvier-org (Settings → Secrets and variables → Actions), available to the repositories below.
 2. **Labels.** From a checkout of this repository:
    ```bash
-   GH_TOKEN=$(gh auth token) node scripts/triage/sync-labels.cjs          # shows what would change
-   GH_TOKEN=$(gh auth token) node scripts/triage/sync-labels.cjs --apply  # creates/updates; never deletes
+   GH_TOKEN=$(gh auth token) ./build.sh sync-labels          # shows what would change
+   GH_TOKEN=$(gh auth token) ./build.sh sync-labels --apply  # creates/updates; never deletes
    ```
    Existing labels such as `bug` or `enhancement` are left alone.
 3. **Callers.** Each repository needs `.github/workflows/triage.yml`, a copy of [`workflow-templates/triage.yml`](../../workflow-templates/triage.yml). It also appears under Actions → New workflow in every ranvier-org repo.
@@ -41,10 +41,10 @@ Defined in [`taxonomy.cjs`](taxonomy.cjs), which is the single source of truth.
 
 ## Opening the PRs
 
-`bash scripts/triage/open-prs.sh` (from this repository's root, with `gh` logged in) opens this PR in ranvier-org/.github and one caller PR in each repository listed in it. Re-running skips repositories that already have the branch.
+`./build.sh open-prs` (from this repository's root, with `gh` logged in) opens this PR in ranvier-org/.github and one caller PR in each repository listed in it. Re-running skips repositories that already have the branch.
 
 ## Tests
 
 ```bash
-node --test scripts/triage/triage.test.cjs
+./build.sh test
 ```

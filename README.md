@@ -11,3 +11,5 @@ Currently, F# is the only language to natively support the bespoke front-end fra
 ## Repository commands
 
 Run `./build.sh test` to check the triage scripts. On Windows, use `.\build.cmd test`.
+
+The first launch requires Python 3, the .NET SDK and a native C++ toolchain.
